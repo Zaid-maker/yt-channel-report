@@ -45,3 +45,17 @@ export const formatWatchTime = (minutes) => {
 
 export const getNetSubscribers = (gained, lost) =>
   Number(gained ?? 0) - Number(lost ?? 0);
+
+
+export const isInvalidGrant = (error) => {
+  const apiError = error?.response?.data?.error;
+  const errorCode = typeof apiError === "string"
+    ? apiError
+    : apiError?.status || apiError?.code || apiError?.error;
+  const description = error?.response?.data?.error_description
+    || apiError?.message
+    || error?.message
+    || "";
+  return errorCode === "invalid_grant"
+    || /invalid_grant/i.test(String(description));
+};
