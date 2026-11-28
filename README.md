@@ -102,6 +102,7 @@ The workflow is scheduled for **00:15 UTC / 05:15 Pakistan time** each day. GitH
 - Temporary YouTube API throttling and backend errors are retried with a short exponential backoff.
 - If the API reports exhausted quota, the workflow attempts to send a Slack warning and exits without sending a misleading all-zero analytics report.
 - If the request still fails after retries, the workflow fails so the missed report is visible in GitHub Actions.
+- Before requesting analytics, the workflow validates the saved OAuth refresh token. If Google returns `invalid_grant`, it sends a Slack reauthorization alert and fails the run with instructions to regenerate the token locally and update the `YOUTUBE_REFRESH_TOKEN` secret. This detects rejection at runtime; Google does not provide a reliable expiry timestamp for Testing-mode refresh tokens.
 - If YouTube Analytics returns no daily rows for the seven-day lookback, the run fails instead of posting fabricated zero values. Check again later because analytics processing can be delayed.
 - A successful run confirms the API request worked at that time; it does **not** reveal the exact quota remaining.
 
