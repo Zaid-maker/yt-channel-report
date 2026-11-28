@@ -5,6 +5,7 @@ import {
   getGoogleErrorDetails,
   getNetSubscribers,
   getUtcDateRange,
+  isInvalidGrant,
   isQuotaExhausted,
   isRetryableRateLimit,
   selectLatestDailyRow,
@@ -77,4 +78,17 @@ test("formats watch time and calculates net subscribers", () => {
   assert.equal(getNetSubscribers(14, 5), 9);
   assert.equal(getNetSubscribers(2, 7), -5);
   assert.equal(getNetSubscribers(undefined, undefined), 0);
+});
+
+
+test("detects Google invalid_grant refresh-token failures", () => {
+  assert.equal(isInvalidGrant({
+    response: { status: 400, data: { error: "invalid_grant", error_description: "Token has been expired or revoked." } },
+  }), true);
+  assert.equal(isInvalidGrant({
+    response: { status: 400, data: { error: { status: "invalid_grant", message: "Bad Request" } } },
+  }), true);
+  assert.equal(isInvalidGrant({ message: "invalid_grant" }), true);
+  assert.equal(isInvalidGrant({ response: { status: 403, data: { error: "access_denied" } } }), false);
+  assert.equal(isInvalidGrant({ message: "Quota exceeded" }), false);
 });
