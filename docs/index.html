@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="description" content="A free, open-source GitHub Actions bot that delivers a daily YouTube Analytics report straight to Slack.">
+  <meta property="og:title" content="TubeBrief — Your channel, in a daily brief">
+  <meta property="og:description" content="Turn YouTube Analytics into a clear daily Slack report. Free, open source, and automated.">
+  <title>TubeBrief — Your channel, in a daily brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#0b0b0d;--panel:#121215;--panel2:#17171b;--line:#29292f;--muted:#9898a2;--text:#f5f5f6;--red:#ff4545;--green:#8ed9a5;--max:1120px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07)}
+    .brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.6px;font-size:18px}
+    .brand-mark{width:30px;height:22px;border-radius:7px;background:var(--red);display:grid;place-items:center}
+    .brand-mark svg{width:12px;height:12px;fill:white}
+    .nav-links{display:flex;gap:30px;color:#b7b7bf;font-size:13px}.nav-links a:hover{color:white}
+    .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:8px;padding:11px 16px;font-size:13px;font-weight:700;transition:transform .2s,background .2s}
+    .nav-cta{border:1px solid #3a3a42}.nav-cta:hover{background:#1d1d22}.button:hover{transform:translateY(-2px)}
+    .button-primary{background:var(--red);color:white}.button-primary:hover{background:#ed3535}.button-secondary{border:1px solid #393940;color:#eee}
+    .hero{padding:100px 0 86px;display:grid;grid-template-columns:1fr .92fr;gap:64px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#c9c9d0;border:1px solid #303037;background:#111114;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.3px}
+    .dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px #8ed9a577}
+    h1,h2,h3,p{margin-top:0}h1{font:800 clamp(44px,6vw,68px)/1.05 Manrope,sans-serif;letter-spacing:-3.5px;margin:23px 0 22px;max-width:650px}
+    h1 span{color:var(--red)}.hero-copy{color:#a5a5af;font-size:17px;max-width:490px;line-height:1.75;margin-bottom:28px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}.hero-note{font-size:11px;color:#777781;margin-top:17px}
+    .preview-shell{border:1px solid #303037;border-radius:15px;background:linear-gradient(145deg,#17171b,#101013);padding:17px;box-shadow:0 30px 100px #0008;transform:rotate(1deg)}
+    .preview-top{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 16px;border-bottom:1px solid #2a2a30;font-size:11px;color:#aaa}
+    .slack-brand{display:flex;align-items:center;gap:8px;color:#eee;font-weight:700}.slack-icon{width:19px;height:19px;border-radius:5px;background:#fff;display:grid;place-items:center;color:#111;font-size:11px;font-weight:800}
+    .report-title{font:700 17px Manrope,sans-serif;margin:18px 0 3px}.report-sub{font-size:10px;color:#888;margin-bottom:17px}
+    .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:#1c1c21;border:1px solid #2d2d34;border-radius:9px;padding:13px}
+    .metric-label{font-size:10px;color:#92929c}.metric-value{font:700 24px Manrope,sans-serif;letter-spacing:-.7px;margin:5px 0 2px}.metric-change{font-size:10px;color:var(--green)}
+    .report-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #2a2a30;margin-top:13px;padding-top:12px;color:#888;font-size:10px}
+    .section{padding:88px 0;border-top:1px solid rgba(255,255,255,.07)}.section-kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--red);font-weight:700;margin-bottom:12px}
+    h2{font:700 clamp(30px,4vw,42px)/1.15 Manrope,sans-serif;letter-spacing:-1.7px;margin-bottom:14px}.section-intro{color:var(--muted);max-width:560px;font-size:15px}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:38px}.feature{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:23px;min-height:190px}
+    .feature-icon{width:35px;height:35px;border-radius:9px;background:#252025;color:#ff7777;display:grid;place-items:center;margin-bottom:22px}.feature-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    h3{font:700 16px Manrope,sans-serif;margin-bottom:8px}.feature p{color:#92929c;font-size:13px;line-height:1.7;margin:0}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:38px}.step{border-top:1px solid #393940;padding-top:17px}.step-num{font:700 12px Manrope;color:var(--red);margin-bottom:22px}.step p{font-size:13px;color:#9696a0}
+    .flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:34px}.flow-node{border:1px solid #34343b;background:#141418;border-radius:9px;padding:14px 17px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700}.flow-node small{display:block;color:#85858e;font-size:10px;font-weight:400}.flow-arrow{color:#666;font-size:17px}
+    .stack{display:flex;gap:9px;flex-wrap:wrap;margin-top:27px}.pill{border:1px solid #34343b;border-radius:99px;padding:7px 12px;color:#b8b8c0;font-size:11px}
+    .cta-panel{border:1px solid #34343b;border-radius:15px;background:radial-gradient(ellipse at 90% 0%,#63232355,transparent 45%),#131316;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .cta-panel h2{font-size:32px;margin-bottom:9px}.cta-panel p{color:#9999a3;margin:0;font-size:14px}
+    footer{padding:28px 0 40px;color:#777781;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:18px;align-items:center;border-top:1px solid #26262c;padding-top:23px}.footer-links{display:flex;gap:20px}.footer-links a:hover{color:#ddd}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:45px;padding:76px 0}.preview-shell{max-width:540px;width:100%;margin:auto}.feature-grid{grid-template-columns:1fr 1fr}.cta-panel{align-items:flex-start;flex-direction:column}}
+    @media(max-width:560px){.wrap{width:min(100% - 32px,var(--max))}.nav{height:68px}.nav-links{display:none}.nav-cta{padding:9px 11px;font-size:11px}h1{letter-spacing:-2.4px}.hero{padding:62px 0}.hero-copy{font-size:15px}.feature-grid,.steps{grid-template-columns:1fr}.feature{min-height:auto}.section{padding:68px 0}.cta-panel{padding:29px}.cta-panel h2{font-size:27px}.footer-inner{align-items:flex-start;flex-direction:column}.flow{gap:8px}.flow-arrow{transform:rotate(90deg)}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#" aria-label="TubeBrief home"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg></span>TubeBrief</a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#technology">Technology</a></nav>
+    <a class="nav-cta" href="https://github.com/Zaid-maker/yt-channel-report" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> FREE &amp; OPEN SOURCE</div>
+        <h1>Your channel.<br><span>In a daily brief.</span></h1>
+        <p class="hero-copy">A simple, automated YouTube Analytics report delivered straight to your Slack. Know what happened on your channel without opening another dashboard.</p>
+        <div class="actions"><a class="button button-primary" href="https://github.com/Zaid-maker/yt-channel-report" target="_blank" rel="noopener">Explore the project <span aria-hidden="true">↗</span></a><a class="button button-secondary" href="#how-it-works">How it works <span aria-hidden="true">↓</span></a></div>
+        <p class="hero-note">Runs on GitHub Actions · No paid analytics platform required</p>
+      </div>
+      <div class="preview-shell" aria-label="Illustrative preview of a daily Slack analytics report">
+        <div class="preview-top"><div class="slack-brand"><span class="slack-icon">#</span> your-channel-reports</div><span>DAILY SUMMARY</span></div>
+        <div class="report-title">Your YouTube daily report</div><div class="report-sub">Illustrative preview · Latest available reporting day</div>
+        <div class="metric-grid">
+          <div class="metric"><div class="metric-label">Views</div><div class="metric-value">12,480</div><div class="metric-change">↗ 18.4% vs previous day</div></div>
+          <div class="metric"><div class="metric-label">Watch time</div><div class="metric-value">846h</div><div class="metric-change">↗ 12.1% vs previous day</div></div>
+          <div class="metric"><div class="metric-label">Subscribers</div><div class="metric-value">+126</div><div class="metric-change">Net subscriber change</div></div>
+          <div class="metric"><div class="metric-label">Engagement</div><div class="metric-value">4.8%</div><div class="metric-change">Likes, comments &amp; shares</div></div>
+        </div>
+        <div class="report-footer"><span>Channel performance snapshot</span><span>Automated with care ✳</span></div>
+      </div>
+    </section>
+    <section class="section" id="features"><div class="wrap">
+      <div class="section-kicker">The essentials</div><h2>Useful numbers.<br>No extra noise.</h2><p class="section-intro">The metrics that help you understand your channel's momentum, delivered in a format your team already uses.</p>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></svg></div><h3>Daily performance</h3><p>See views and watch time from the latest available daily analytics row.</p></article>
+        <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6"/></svg></div><h3>Audience growth</h3><p>Track subscribers gained and lost, plus the net change for the reporting day.</p></article>
+        <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></div><h3>Engagement signals</h3><p>Keep likes, comments, shares, and engagement rate close at hand.</p></article>
+        <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H5l-1 4V4Z"/><path d="M8 8h8M8 12h5"/></svg></div><h3>Right in Slack</h3><p>Your report arrives in a Slack channel, ready to scan and share with your team.</p></article>
+        <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Runs automatically</h3><p>GitHub Actions handles the scheduled run, so there's no server to maintain.</p></article>
+        <article class="feature"><div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9 8 11 4.6-2 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Your credentials stay yours</h3><p>OAuth credentials and the Slack webhook are stored as GitHub Actions secrets, not in source code.</p></article>
+      </div>
+    </div></section>
+    <section class="section" id="how-it-works"><div class="wrap">
+      <div class="section-kicker">Simple by design</div><h2>Three pieces.<br>One useful update.</h2><p class="section-intro">The project connects the YouTube Analytics API to Slack using a scheduled GitHub Actions workflow.</p>
+      <div class="flow" aria-label="YouTube Analytics flows through GitHub Actions to Slack"><div class="flow-node"><span>▶</span><div>YouTube Analytics<small>Your channel data</small></div></div><span class="flow-arrow">→</span><div class="flow-node"><span>⌘</span><div>GitHub Actions<small>Runs the report</small></div></div><span class="flow-arrow">→</span><div class="flow-node"><span>#</span><div>Slack<small>Delivers the summary</small></div></div></div>
+      <div class="steps">
+        <div class="step"><div class="step-num">01 / CONNECT</div><h3>Set up your credentials</h3><p>Authorize access to your own channel's analytics and add the required values as repository secrets.</p></div>
+        <div class="step"><div class="step-num">02 / AUTOMATE</div><h3>Let Actions run</h3><p>A scheduled workflow fetches the latest available daily metrics and prepares the report.</p></div>
+        <div class="step"><div class="step-num">03 / STAY INFORMED</div><h3>Read it in Slack</h3><p>Your channel receives a compact summary without a manual trip to YouTube Studio.</p></div>
+      </div>
+    </div></section>
+    <section class="section" id="technology"><div class="wrap">
+      <div class="section-kicker">Open source stack</div><h2>Small stack. No server bill.</h2><p class="section-intro">Built with familiar tools and designed to run within GitHub Actions. You bring your own YouTube and Slack access.</p>
+      <div class="stack"><span class="pill">Node.js</span><span class="pill">YouTube Analytics API</span><span class="pill">Slack Incoming Webhooks</span><span class="pill">GitHub Actions</span><span class="pill">Google OAuth 2.0</span></div>
+    </div></section>
+    <section class="wrap section"><div class="cta-panel"><div><div class="section-kicker">Get started</div><h2>Your next report is one setup away.</h2><p>Read the setup guide, fork the repository, and make it your own.</p></div><a class="button button-primary" href="https://github.com/Zaid-maker/yt-channel-report" target="_blank" rel="noopener">View the repository <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="wrap"><div class="footer-inner"><span>© <span id="year"></span> TubeBrief · Open source, built for creators.</span><div class="footer-links"><a href="https://github.com/Zaid-maker/yt-channel-report" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/Zaid-maker/yt-channel-report/blob/main/README.md" target="_blank" rel="noopener">Documentation</a></div></div></footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
