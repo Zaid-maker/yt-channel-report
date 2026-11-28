@@ -4,6 +4,7 @@ import {
   getGoogleErrorDetails,
   getNetSubscribers,
   getUtcDateRange,
+  isInvalidGrant,
   isQuotaExhausted,
   isRetryableRateLimit,
   selectLatestDailyRow,
@@ -29,6 +30,44 @@ oauth2.setCredentials({ refresh_token: process.env.YOUTUBE_REFRESH_TOKEN });
 const youtubeAnalytics = google.youtubeAnalytics({ version: "v2", auth: oauth2 });
 const channelId = process.env.YOUTUBE_CHANNEL_ID;
 const channelUrl = `https://www.youtube.com/channel/${encodeURIComponent(channelId)}`;
+
+async function sendOAuthExpiryWarning() {
+  const warning = {
+    text: [
+      "🚨 *YouTube report needs reauthorization*",
+      "Google rejected the saved YouTube refresh token (invalid_grant). This usually means it expired or was revoked.",
+      "The daily report was not generated. On your computer, run npm run generate-token, then replace the GitHub Actions secret YOUTUBE_REFRESH_TOKEN with the new token.",
+      "Keep the token private; never paste it into Slack or commit it to the repository."
+    ].join("\n")
+  };
+
+  try {
+    const response = await fetch(process.env.SLACK_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(warning),
+      signal: AbortSignal.timeout(12000)
+    });
+    if (!response.ok) {
+      console.error("Could not send OAuth warning to Slack (" + response.status + ").");
+    }
+  } catch (slackError) {
+    console.error("Could not send OAuth warning to Slack: " + slackError.message);
+  }
+}
+
+// Validate the long-lived refresh token before doing any analytics work.
+try {
+  await oauth2.getAccessToken();
+} catch (error) {
+  if (isInvalidGrant(error)) {
+    await sendOAuthExpiryWarning();
+    throw new Error(
+      "YouTube OAuth refresh token was rejected (invalid_grant). Reauthorize locally with npm run generate-token, update YOUTUBE_REFRESH_TOKEN in GitHub Actions Secrets, and rerun the workflow."
+    );
+  }
+  throw error;
+}
 const decodeHtml = (value = "") => value
   .replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"')
   .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#x27;/g, "'");
