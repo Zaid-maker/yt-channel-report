@@ -1,5 +1,7 @@
 # YouTube → Slack daily report
 
+> **Project website:** [TubeBrief — YouTube Analytics reports in Slack](https://yt-channel-report-docs.vercel.app/) · See the [report example](https://yt-channel-report-docs.vercel.app/#report-metrics), [setup overview](https://yt-channel-report-docs.vercel.app/#setup), and [FAQ](https://yt-channel-report-docs.vercel.app/#faq).
+
 A free GitHub Actions bot that posts a daily YouTube Analytics summary to a Slack channel. It reports public channel metadata, views, watch time, subscriber changes, engagement rate, and day-over-day growth. The workflow checks the previous seven complete UTC dates and reports the **latest daily row returned by YouTube Analytics**. Analytics data can be delayed or revised, so the report date may be earlier than yesterday.
 
 The workflow runs in GitHub Actions; the OAuth refresh-token generator runs **locally on your own computer**. Never put credentials or tokens in source code.
@@ -113,3 +115,30 @@ The workflow is scheduled for **00:15 UTC / 05:15 Pakistan time** each day. GitH
 - Public channel name and avatar are best-effort enhancements read from the public channel page. If YouTube changes its page markup or the page cannot be fetched, the report can continue without that branding.
 - Revenue is not included by default.
 - YouTube may delay or revise daily analytics.
+
+
+## Report fields explained
+
+The daily Slack message includes the following fields:
+
+- **Views:** views for the selected reporting day.
+- **Watch time:** estimated minutes watched, formatted as hours/minutes.
+- **Subscribers gained / lost:** separate daily counts.
+- **Net subscribers:** subscribers gained minus subscribers lost.
+- **Likes, comments, shares:** daily engagement action counts.
+- **Engagement rate:** (likes + comments + shares) ÷ views × 100; shown as `n/a` when views are zero.
+- **Average view duration:** estimated minutes watched × 60 ÷ views; shown as `n/a` when views are zero.
+- **Views vs previous available day:** percentage change against the previous daily row returned by YouTube Analytics.
+- **Net subscribers vs previous available day:** difference between the current and previous day's net subscriber counts (an absolute count, not a percentage).
+
+See the [illustrative Slack report and metric explanations on the TubeBrief website](https://yt-channel-report-docs.vercel.app/#report-metrics). Example values on that page are explicitly illustrative, not live channel data.
+
+## Troubleshooting quick reference
+
+- **No Slack report:** check the latest run under GitHub Actions and confirm all five repository secrets are present.
+- **`invalid_grant`:** run `npm run generate-token` locally, then replace the `YOUTUBE_REFRESH_TOKEN` secret.
+- **No analytics rows:** YouTube Analytics may not have processed the day yet. The workflow checks the previous seven complete UTC dates and fails instead of sending false zero values.
+- **Scheduled run is late:** GitHub Actions schedules can be delayed; use the Actions tab to inspect the run or trigger a manual test.
+- **Channel access denied:** authorize with a Google account that can view the target channel's analytics. Public visibility alone does not grant private analytics access.
+
+For the full product overview, setup requirements, OAuth scope, and FAQ, visit the [TubeBrief project website](https://yt-channel-report-docs.vercel.app/).
