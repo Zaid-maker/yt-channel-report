@@ -78,6 +78,22 @@
     .cta-panel{border:1px solid #34343b;border-radius:15px;background:radial-gradient(ellipse at 90% 0%,#63232355,transparent 45%),#131316;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:30px}
     .cta-panel h2{font-size:32px;margin-bottom:9px}.cta-panel p{color:#9999a3;margin:0;font-size:14px}
     footer{padding:28px 0 40px;color:#777781;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:18px;align-items:center;border-top:1px solid #26262c;padding-top:23px}.footer-links{display:flex;gap:20px}.footer-links a:hover{color:#ddd}
+    .content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+    .detail-card{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:22px}
+    .detail-card p,.detail-card li{color:#a5a5af;font-size:13px;line-height:1.75}
+    .detail-card ul{padding-left:19px;margin-bottom:0}
+    .report-example{margin-top:30px;border:1px solid #34343b;border-radius:13px;background:#121215;padding:24px}
+    .report-example pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#e7e7eb;font:13px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;margin:16px 0 0}
+    .metric-defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+    .metric-def{border-top:1px solid #34343b;padding:13px 2px}
+    .metric-def strong{display:block;color:#f5f5f6;font-size:13px;margin-bottom:4px}
+    .metric-def span{display:block;color:#9898a2;font-size:12px;line-height:1.65}
+    .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+    .faq-list article{border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:20px}
+    .faq-list h3{margin-bottom:8px}.faq-list p{color:#a5a5af;font-size:13px;line-height:1.75;margin:0}
+    .text-link{color:#ff7777;text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:800px){.nav-links{gap:12px}.nav-links a{font-size:11px}.content-grid,.faq-list{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.nav-links{display:none}.content-grid,.faq-list,.metric-defs{grid-template-columns:1fr}.report-example{padding:17px}}
     @media(max-width:800px){.hero{grid-template-columns:1fr;gap:45px;padding:76px 0}.preview-shell{max-width:540px;width:100%;margin:auto}.feature-grid{grid-template-columns:1fr 1fr}.cta-panel{align-items:flex-start;flex-direction:column}}
     @media(max-width:560px){.wrap{width:min(100% - 32px,var(--max))}.nav{height:68px}.nav-links{display:none}.nav-cta{padding:9px 11px;font-size:11px}h1{letter-spacing:-2.4px}.hero{padding:62px 0}.hero-copy{font-size:15px}.feature-grid,.steps{grid-template-columns:1fr}.feature{min-height:auto}.section{padding:68px 0}.cta-panel{padding:29px}.cta-panel h2{font-size:27px}.footer-inner{align-items:flex-start;flex-direction:column}.flow{gap:8px}.flow-arrow{transform:rotate(90deg)}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
@@ -86,7 +102,7 @@
 <body>
   <header class="wrap nav">
     <a class="brand" href="#" aria-label="TubeBrief home"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg></span>TubeBrief</a>
-    <nav class="nav-links" aria-label="Main navigation"><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#technology">Technology</a></nav>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#report-metrics">Report example</a><a href="#setup">Setup</a><a href="#faq">FAQ</a></nav>
     <a class="nav-cta" href="https://github.com/Zaid-maker/yt-channel-report" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
   </header>
   <main>
@@ -129,6 +145,84 @@
         <div class="step"><div class="step-num">02 / AUTOMATE</div><h3>Let Actions run</h3><p>A scheduled workflow fetches the latest available daily metrics and prepares the report.</p></div>
         <div class="step"><div class="step-num">03 / STAY INFORMED</div><h3>Read it in Slack</h3><p>Your channel receives a compact summary without a manual trip to YouTube Studio.</p></div>
       </div>
+    </div></section>
+    <section class="section" id="report-metrics"><div class="wrap">
+      <div class="section-kicker">Inside the daily brief</div><h2>What the report actually tells you.</h2>
+      <p class="section-intro">TubeBrief sends a Slack message for the latest daily analytics row it can retrieve. The sample below uses illustrative values to explain the fields; it is not a live channel report.</p>
+      <div class="report-example">
+        <div class="preview-top"><div class="slack-brand"><span class="slack-icon">#</span> your-channel-reports</div><span>ILLUSTRATIVE EXAMPLE</span></div>
+        <pre>📊 Example Creator Channel — YouTube daily report · 2026-11-27
+
+Views                         12,480
+Watch time                    846h
+Subscribers gained            +140
+Subscribers lost              -14
+Net subscribers                +126
+Likes · Comments · Shares      510 · 42 · 47
+Engagement rate                4.8%
+Avg. view duration             4:04
+Views vs previous available day +18.4%
+Net subscribers vs previous available day +12
+
+Data window checked: previous seven complete UTC dates.
+Daily data can be delayed or revised.</pre>
+      </div>
+      <div class="metric-defs">
+        <div class="metric-def"><strong>Views</strong><span>Number of views reported by YouTube Analytics for the selected reporting day.</span></div>
+        <div class="metric-def"><strong>Watch time</strong><span>Total estimated minutes watched, formatted into hours and minutes for readability.</span></div>
+        <div class="metric-def"><strong>Subscribers gained / lost</strong><span>Separate counts of subscribers gained and subscribers lost during that day.</span></div>
+        <div class="metric-def"><strong>Net subscribers</strong><span>Subscribers gained minus subscribers lost for the reporting day.</span></div>
+        <div class="metric-def"><strong>Likes · Comments · Shares</strong><span>The three engagement action counts returned for the reporting day.</span></div>
+        <div class="metric-def"><strong>Engagement rate</strong><span>(Likes + comments + shares) ÷ views × 100. It is shown as n/a when views are zero.</span></div>
+        <div class="metric-def"><strong>Average view duration</strong><span>Estimated minutes watched × 60 ÷ views. It is shown as n/a when views are zero.</span></div>
+        <div class="metric-def"><strong>Comparison fields</strong><span>Views growth is compared with the previous available daily row. Net-subscriber comparison is the difference between the two days' net subscriber counts, not a percentage.</span></div>
+      </div>
+      <p class="section-intro" style="margin-top:22px">Important: the workflow checks the previous seven complete UTC dates and selects the latest daily row returned by YouTube Analytics. It does not add those seven days together. The reported date can therefore be earlier than yesterday.</p>
+    </div></section>
+    <section class="section" id="setup"><div class="wrap">
+      <div class="section-kicker">Before you install</div><h2>What you need to run TubeBrief.</h2>
+      <p class="section-intro">TubeBrief is self-hosted in your own GitHub repository. You provide access to your channel and a Slack destination; there is no TubeBrief account or hosted analytics dashboard.</p>
+      <div class="content-grid">
+        <article class="detail-card"><h3>Accounts and tools</h3><ul>
+          <li>A GitHub account and a repository fork of TubeBrief.</li>
+          <li>Node.js 20 or newer and Git on the computer used for setup.</li>
+          <li>A Slack workspace where you can create an incoming webhook.</li>
+          <li>A Google account authorized to view the target channel's YouTube Analytics.</li>
+        </ul></article>
+        <article class="detail-card"><h3>Google Cloud and OAuth</h3><ul>
+          <li>Create or select a Google Cloud project and enable the YouTube Analytics API.</li>
+          <li>Configure the OAuth consent screen and create a Desktop app OAuth client.</li>
+          <li>Authorize the Google account that has analytics access to the channel.</li>
+          <li>TubeBrief requests the read-only scope <code>https://www.googleapis.com/auth/yt-analytics.readonly</code>.</li>
+        </ul></article>
+        <article class="detail-card"><h3>Five repository secrets</h3><ul>
+          <li><code>YOUTUBE_CLIENT_ID</code></li><li><code>YOUTUBE_CLIENT_SECRET</code></li>
+          <li><code>YOUTUBE_REFRESH_TOKEN</code></li><li><code>YOUTUBE_CHANNEL_ID</code></li>
+          <li><code>SLACK_WEBHOOK_URL</code></li>
+        </ul><p>Store these under GitHub repository Settings → Secrets and variables → Actions. Never commit or share their values.</p></article>
+        <article class="detail-card"><h3>How the workflow runs</h3><ul>
+          <li>Generate the OAuth refresh token locally with <code>npm run generate-token</code>.</li>
+          <li>GitHub Actions runs the report on a daily schedule at 00:15 UTC (05:15 Pakistan time).</li>
+          <li>You can also trigger a manual test from the repository's Actions tab.</li>
+          <li>The workflow sends the report to the Slack webhook you configured.</li>
+        </ul></article>
+      </div>
+      <p class="section-intro" style="margin-top:22px">OAuth note: if the Google OAuth consent screen is External and remains in Testing, refresh tokens for scopes beyond basic identity can expire after seven days. The workflow detects a rejected token at run time and sends a Slack reauthorization alert. See the <a class="text-link" href="https://github.com/Zaid-maker/yt-channel-report#4-generate-the-refresh-token-included-in-this-repository">token setup guide</a> for details.</p>
+      <p class="section-intro" style="margin-top:12px">The token generator runs locally on your computer. It uses a temporary callback server on port 3000. You do not need to expose your Google password or place OAuth credentials in website forms.</p>
+    </div></section>
+    <section class="section" id="faq"><div class="wrap">
+      <div class="section-kicker">Troubleshooting</div><h2>Common questions, clear answers.</h2>
+      <div class="faq-list">
+        <article><h3>Can I report on any public YouTube channel?</h3><p>No. YouTube Analytics data is private. The Google account used for OAuth must be authorized to access the channel's analytics.</p></article>
+        <article><h3>Why is the report date older than yesterday?</h3><p>YouTube Analytics can delay or revise daily data. TubeBrief checks the previous seven complete UTC dates and reports the latest daily row returned; it does not total the full seven-day window.</p></article>
+        <article><h3>Why did the report show no data?</h3><p>If no daily row is available in the lookback window, TubeBrief fails rather than sending fabricated zero metrics. Check again later and inspect the GitHub Actions run log.</p></article>
+        <article><h3>What if Google rejects my refresh token?</h3><p>An <code>invalid_grant</code> response triggers a Slack warning. Run <code>npm run generate-token</code> locally, then replace the <code>YOUTUBE_REFRESH_TOKEN</code> repository secret and rerun the workflow.</p></article>
+        <article><h3>Why didn't the scheduled report arrive on time?</h3><p>GitHub Actions scheduled workflows can occasionally be delayed. Check the repository's Actions tab, workflow logs, and the configured Slack webhook secret. You can manually run the workflow to test it.</p></article>
+        <article><h3>Does TubeBrief include revenue or top videos?</h3><p>No. The current daily report focuses on views, watch time, subscriber changes, likes, comments, shares, engagement rate, average view duration, and day-over-day comparisons. Revenue and top-video rankings are not included.</p></article>
+        <article><h3>Does TubeBrief store my credentials?</h3><p>The project is self-hosted. You store OAuth values and the Slack webhook as GitHub Actions repository secrets. The TubeBrief website does not collect them and there is no central reporting backend.</p></article>
+        <article><h3>Do I need YouTube Data API v3?</h3><p>The current setup guide requires the YouTube Analytics API. Public channel name and avatar are best-effort enhancements read from the public channel page; YouTube Data API v3 is not required by this setup.</p></article>
+      </div>
+      <p class="section-intro" style="margin-top:24px">For setup steps and the full troubleshooting notes, read the <a class="text-link" href="https://github.com/Zaid-maker/yt-channel-report#readme">README on GitHub</a> or <a class="text-link" href="https://github.com/Zaid-maker/yt-channel-report/issues">open an issue</a>.</p>
     </div></section>
     <section class="section" id="technology"><div class="wrap">
       <div class="section-kicker">Open source stack</div><h2>Small stack. No server bill.</h2><p class="section-intro">Built with familiar tools and designed to run within GitHub Actions. You bring your own YouTube and Slack access.</p>
