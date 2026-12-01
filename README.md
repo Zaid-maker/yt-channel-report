@@ -1,5 +1,7 @@
 # YouTube → Slack daily report
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 > **Project website:** [TubeBrief — YouTube Analytics reports in Slack](https://yt-channel-report-docs.vercel.app/) · See the [report example](https://yt-channel-report-docs.vercel.app/#report-metrics), [setup overview](https://yt-channel-report-docs.vercel.app/#setup), and [FAQ](https://yt-channel-report-docs.vercel.app/#faq).
 
 A free GitHub Actions bot that posts a daily YouTube Analytics summary to a Slack channel. It reports public channel metadata, views, watch time, subscriber changes, engagement rate, and day-over-day growth. The workflow checks the previous seven complete UTC dates and reports the **latest daily row returned by YouTube Analytics**. Analytics data can be delayed or revised, so the report date may be earlier than yesterday.
@@ -142,3 +144,8 @@ See the [illustrative Slack report and metric explanations on the TubeBrief webs
 - **Channel access denied:** authorize with a Google account that can view the target channel's analytics. Public visibility alone does not grant private analytics access.
 
 For the full product overview, setup requirements, OAuth scope, and FAQ, visit the [TubeBrief project website](https://yt-channel-report-docs.vercel.app/).
+
+
+## License
+
+TubeBrief is licensed under the [MIT License](LICENSE). You may use, modify, and distribute the software subject to the license terms.
